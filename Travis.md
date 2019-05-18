@@ -1,8 +1,9 @@
 Stage 1:
-  - `./gradlew build`
+  - `./gradlew assemble`
+  - `./gradlew check`
   - `docker build`
-  - `docker push`
+  - `docker push` Pushes to all relevant tags
 
 Stage 2:
-  - `docker-compose up`
-  - `docker-compose run tests`
+  - `docker-compose up -d`
+  - `./gradlew end-to-end-test`
