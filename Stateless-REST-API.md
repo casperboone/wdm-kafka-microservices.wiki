@@ -11,11 +11,11 @@ There is a rest API which for every call produces an event on a specific kafka t
 Create a new User:
 ```
 POST : /users with data
-Rest service creates an event CreateNewUser with all the information.
-Users service consumes CreateNewUser event
+Rest service creates an event UserCreatePayload with all the information.
+Users service consumes UserCreatePayload payload
 Users service creates a new user and assigns it an id 
-Users service creates an event CreatedNewUser
-Rest service consumes CreatedNewUser event
+Users service creates an event KafkaResponse with id from the payload
+Rest service consumes KafkaResponse event and matches the id
 Rest service returns a response to the user
 ```
 
